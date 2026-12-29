@@ -8,12 +8,33 @@ const NAV_LINKS = [
   { label: "Morse Table", href: "/morse-table/" },
   { label: "Morse Drop", href: "/morse-drop/" },
   { label: "ADF Ranks Quiz", href: "/adf-ranks-quiz/" },
+  // a menu of its own
+  {
+    label: "Music",
+    links: [
+      { label: "Ear Training", href: "/ear-training/" },
+      { label: "Sight Reading", href: "/sight-reading/" }
+    ]
+  },
   // not built yet: shown struck out and not clickable
   { label: "Flags Table" },
   { label: "Flags Quiz" }
 ];
 
+function renderNavMenu(menu) {
+  const isCurrent = menu.links.some(link => window.location.pathname.startsWith(link.href));
+  return `
+    <li class="nav-item">
+      <details class="nav-menu">
+        <summary class="nav-link${isCurrent ? " active" : ""}">${menu.label}</summary>
+        <ul>${menu.links.map(renderNavLink).join("")}</ul>
+      </details>
+    </li>`;
+}
+
 function renderNavLink(link) {
+  if (link.links) return renderNavMenu(link);
+
   if (!link.href) {
     return `
       <li class="nav-item">
@@ -55,6 +76,12 @@ function renderNavbar(container) {
   toggler.addEventListener("click", () => {
     const isOpen = links.classList.toggle("show");
     toggler.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  document.addEventListener("click", event => {
+    container.querySelectorAll(".nav-menu[open]").forEach(menu => {
+      if (!menu.contains(event.target)) menu.open = false;
+    });
   });
 }
 

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sight Reading | Helix</title>
+  <meta name="description" content="Melodies to sing or play at sight, then check by listening.">
+
+  <link rel="icon" type="image/png" href="/assets/shell-outline-black-bg.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../music/styles.css">
+</head>
+
+<body>
+  <div data-site-navbar></div>
+
+  <main class="container my-4">
+    <h1 class="visually-hidden">Sight Reading</h1>
+    <div class="music-layout">
+      <section class="settings-section" aria-label="Settings">
+        <div id="settings"></div>
+      </section>
+
+      <section class="music-column">
+        <div class="music-card">
+          <p class="prompt">Sing or play this, then press Play to hear how it should sound.</p>
+          <p id="melody-title" class="key-name"></p>
+
+          <div id="score" class="notation"></div>
+          <p id="range-warning" class="warning" hidden></p>
+
+          <div class="button-row">
+            <button id="start-note-button" class="btn btn-outline-primary">Starting note</button>
+            <button id="key-button" class="btn btn-outline-primary">Hear key</button>
+            <button id="metronome-button" class="btn btn-outline-primary">Count me in</button>
+            <button id="play-button" class="btn btn-primary">Play</button>
+          </div>
+          <p id="sound-status" class="sound-status" role="status"></p>
+
+          <div class="self-check">
+            <span>How did you go?</span>
+            <button id="missed-button" class="btn btn-sm btn-outline-primary">Not quite</button>
+            <button id="got-it-button" class="btn btn-sm btn-outline-primary">Got it</button>
+            <button id="next-button" class="btn btn-sm btn-primary">Skip</button>
+            <span id="tally" class="tally"></span>
+          </div>
+        </div>
+
+        <p class="shortcut-hint">
+          <kbd>Space</kbd> play / stop &middot; <kbd>G</kbd> starting note &middot; <kbd>C</kbd> count in &middot; <kbd>N</kbd> new melody
+        </p>
+      </section>
+    </div>
+
+    <p class="page-note">
+      Piano: <a href="https://creativecommons.org/licenses/by/3.0/">Salamander Grand Piano by Alexander Holm (CC BY 3.0)</a>, shortened and compressed.
+    </p>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script src="../components.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.5/build/cjs/vexflow-bravura.js"></script>
+  <script src="../music/theory.js"></script>
+  <script src="../music/rhythm.js"></script>
+  <script src="../music/audio.js"></script>
+  <script src="../music/notation.js"></script>
+  <script src="../music/melody.js"></script>
+  <script src="../music/settings.js"></script>
+  <script src="tunes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

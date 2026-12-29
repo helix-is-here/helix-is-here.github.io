@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ear Training | Helix</title>
+  <meta name="description" content="Ear training for intervals, scales, chords, progressions, scale degrees and dictation.">
+
+  <link rel="icon" type="image/png" href="/assets/shell-outline-black-bg.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../music/styles.css">
+</head>
+
+<body>
+  <div data-site-navbar></div>
+
+  <main class="container my-4">
+    <h1 class="visually-hidden">Ear Training</h1>
+    <nav id="drill-tabs" class="tabs" aria-label="Drills"></nav>
+
+    <div class="music-layout">
+      <section class="settings-section" aria-label="Settings">
+        <div id="drill-settings"></div>
+        <div id="session-settings"></div>
+      </section>
+
+      <section class="music-column">
+        <div class="music-card">
+          <div class="score-bar">
+            <span>Score <strong id="score">0 / 0</strong></span>
+            <span>Streak <strong id="streak">0</strong></span>
+            <button id="reset-button" class="btn btn-sm btn-outline-primary">Reset</button>
+          </div>
+
+          <p id="prompt" class="prompt"></p>
+          <p id="key-name" class="key-name"></p>
+
+          <div class="button-row">
+            <button id="play-button" class="btn btn-primary">Play</button>
+            <button id="slow-button" class="btn btn-outline-primary">Slow</button>
+            <button id="key-button" class="btn btn-outline-primary">Hear key</button>
+          </div>
+          <p id="sound-status" class="sound-status" role="status"></p>
+
+          <div id="answer-area" class="answer-area"></div>
+
+          <div id="feedback" class="feedback" role="status"></div>
+          <div id="after-buttons" class="button-row" hidden>
+            <button id="hear-guess-button" class="btn btn-outline-primary">Hear your answer</button>
+            <button id="hear-answer-button" class="btn btn-outline-primary">Hear correct answer</button>
+            <button id="next-button" class="btn btn-primary">Next</button>
+          </div>
+        </div>
+
+        <p class="shortcut-hint">
+          <kbd>Space</kbd> play / next &middot; <kbd>R</kbd> replay &middot; <kbd>S</kbd> slow &middot;
+          <kbd>1</kbd>–<kbd>9</kbd> answer &middot; <kbd>Backspace</kbd> undo &middot; <kbd>Enter</kbd> check
+        </p>
+      </section>
+    </div>
+
+    <details class="extra-panel">
+      <summary>Your progress in this drill</summary>
+      <div id="progress"></div>
+    </details>
+
+    <details class="extra-panel">
+      <summary>Solfège chart</summary>
+      <div id="solfege-chart"></div>
+    </details>
+
+    <p class="page-note">
+      Piano: <a href="https://creativecommons.org/licenses/by/3.0/">Salamander Grand Piano by Alexander Holm (CC BY 3.0)</a>, shortened and compressed.
+    </p>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script src="../components.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.5/build/cjs/vexflow-bravura.js"></script>
+  <script src="../music/theory.js"></script>
+  <script src="../music/rhythm.js"></script>
+  <script src="../music/audio.js"></script>
+  <script src="../music/notation.js"></script>
+  <script src="../music/melody.js"></script>
+  <script src="../music/settings.js"></script>
+  <script src="drills.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

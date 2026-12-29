@@ -51,6 +51,43 @@ body {
   cursor: default;
 }
 
+/* Menus within the navbar: a dropdown on wide screens, indented on phones */
+.nav-menu summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.nav-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-menu summary::after {
+  content: " ▾";
+}
+
+.nav-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1rem;
+}
+
+@media (min-width: 992px) {
+  .nav-menu {
+    position: relative;
+  }
+
+  .nav-menu ul {
+    position: absolute;
+    right: 0;
+    z-index: 10;
+    min-width: 160px;
+    padding: 0.25rem 0.75rem;
+    background-color: var(--bg-lighter);
+    border: 1px solid #333;
+    border-radius: 4px;
+  }
+}
+
 .navbar-toggler {
   border-color: #444;
 }

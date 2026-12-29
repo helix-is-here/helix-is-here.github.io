@@ -12,11 +12,17 @@ Training tools for communicators, hosted on GitHub Pages at
   insignia and rank names across the Navy, Army and Air Force. Rank data is in
   `adf-ranks-quiz/ranks.js`; insignia are drawn in `insignia.js`, and any rank
   can use a real image instead by adding an `image` path.
+- **Ear Training** (`/ear-training/`): intervals, scales, chords, inversions,
+  progressions, scale degrees, and melodic and rhythmic dictation. Drills are in
+  `ear-training/drills.js`; chords, scales and solfège are in `music/theory.js`.
+- **Sight Reading** (`/sight-reading/`): generated melodies and public-domain
+  tunes to sing or play, then check by listening. Tunes are in
+  `sight-reading/tunes.js`.
 
 ## Structure
 
 Plain HTML, CSS and JavaScript with no build step. Bootstrap's CSS is loaded
-from a CDN for layout and the navbar.
+from a CDN for layout and the navbar, as is VexFlow for music notation.
 
 ```
 index.html        home page
@@ -25,6 +31,9 @@ styles.css        shared colours and base styles
 morse-table/      Morse Table page
 morse-drop/       Morse Drop page
 adf-ranks-quiz/   ADF Ranks Quiz page
+ear-training/     Ear Training page
+sight-reading/    Sight Reading page
+music/            theory, sound, notation and settings shared by the music pages
 assets/           images and icons
 ```
 

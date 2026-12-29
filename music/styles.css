@@ -1,0 +1,541 @@
+/* Shared styles for the music pages */
+
+:root {
+  --correct: #2e9e5b;
+  --wrong: #ff7b7b;
+  --paper: #f7f5ee;
+}
+
+.music-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+/* Drill tabs */
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.tabs button {
+  padding: 0.4rem 0.8rem;
+  background: none;
+  border: 1px solid #444;
+  border-radius: 4px;
+  color: var(--text-light);
+}
+
+.tabs button:hover {
+  border-color: var(--accent);
+}
+
+.tabs button[aria-current="true"] {
+  background-color: rgba(0, 136, 255, 0.15);
+  border-color: var(--accent);
+}
+
+/* Settings */
+
+.settings-section,
+.settings-section > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.settings-section fieldset {
+  border: 1px solid #333;
+  border-radius: 4px;
+  padding: 0.75rem 1rem 1rem;
+  margin: 0;
+  min-width: 0;
+}
+
+/* legend sits on the fieldset border (undoes Bootstrap's floated legend) */
+.settings-section legend {
+  float: none;
+  width: auto;
+  margin-bottom: 0;
+  padding: 0 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.settings-section label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.settings-section label input[type="checkbox"],
+.settings-section label input[type="radio"] {
+  flex-shrink: 0;
+}
+
+.settings-section .check-group {
+  margin-top: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 0 0.75rem;
+}
+
+.check-group + .check-grid {
+  padding-left: 1.4rem;
+}
+
+.setting-row {
+  flex-wrap: wrap;
+}
+
+.setting-row span:first-child {
+  flex: 1 1 auto;
+}
+
+.setting-row input[type="range"] {
+  flex: 0 1 110px;
+  min-width: 80px;
+}
+
+.setting-row select {
+  max-width: 100%;
+  padding: 0.25rem 0.4rem;
+  background-color: var(--bg-dark);
+  border: 1px solid #444;
+  border-radius: 4px;
+  color: var(--text-light);
+}
+
+.value-display {
+  min-width: 3ch;
+  text-align: right;
+  font-weight: bold;
+}
+
+/* Card */
+
+.music-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.music-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background-color: var(--bg-lighter);
+  border: 1px solid #333;
+  border-radius: 4px;
+}
+
+.score-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  color: var(--text-muted);
+}
+
+.score-bar strong {
+  color: var(--text-light);
+}
+
+.score-bar button {
+  margin-left: auto;
+}
+
+.prompt {
+  margin: 0;
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+.key-name,
+.sound-status {
+  margin: 0;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.key-name:empty,
+.sound-status:empty {
+  display: none;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.button-row[hidden] {
+  display: none;
+}
+
+.warning {
+  margin: 0;
+  color: #ffb74d;
+}
+
+/* Answers */
+
+.answer-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.options.compact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.option {
+  position: relative;
+  min-height: 52px;
+  padding: 0.6rem 0.9rem;
+  background-color: var(--bg-dark);
+  border: 1px solid #444;
+  border-radius: 4px;
+  color: var(--text-light);
+}
+
+.compact .option {
+  min-width: 64px;
+}
+
+.option:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.option:focus-visible,
+.piano button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.option:disabled {
+  opacity: 0.45;
+}
+
+.option.is-correct {
+  border-color: var(--correct);
+  background-color: rgba(46, 158, 91, 0.25);
+}
+
+.option.is-wrong {
+  border-color: var(--wrong);
+  background-color: rgba(255, 123, 123, 0.15);
+}
+
+.option-key {
+  position: absolute;
+  top: 2px;
+  left: 6px;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+.option-cell {
+  padding: 2px 6px;
+  background-color: var(--paper);
+}
+
+.option-cell svg,
+.progress-cell svg {
+  display: block;
+}
+
+.slots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 68px;
+  min-height: 48px;
+  padding: 0.25rem 0.6rem;
+  background-color: var(--bg-dark);
+  border: 1px dashed #555;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.slot-next {
+  border-color: var(--accent);
+}
+
+.slot-correct {
+  border: 1px solid var(--correct);
+  background-color: rgba(46, 158, 91, 0.25);
+}
+
+.slot-wrong {
+  border: 1px solid var(--wrong);
+  background-color: rgba(255, 123, 123, 0.15);
+}
+
+/* Notation is drawn in black, so it gets a paper background */
+
+.notation {
+  width: 100%;
+  padding: 0.25rem;
+  background-color: var(--paper);
+  border-radius: 4px;
+  overflow-x: auto;
+}
+
+.notation svg {
+  display: block;
+  margin: 0 auto;
+}
+
+.notation .note-label {
+  fill: #333;
+  font: 13px Arial, sans-serif;
+  text-anchor: middle;
+}
+
+.notation .now-playing path {
+  fill: #0066cc;
+  stroke: #0066cc;
+}
+
+/* Piano */
+
+.piano {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 640px;
+  height: 150px;
+  touch-action: manipulation;
+}
+
+.piano button {
+  padding: 0;
+  border: 1px solid #333;
+  border-radius: 0 0 4px 4px;
+}
+
+.piano .white {
+  flex: 1 1 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
+  background-color: #f4f4f4;
+  color: #555;
+  font-size: 0.75rem;
+}
+
+.piano .black {
+  position: absolute;
+  top: 0;
+  height: 60%;
+  background-color: #111;
+}
+
+.piano button:active {
+  background-color: var(--accent);
+}
+
+/* Feedback */
+
+.feedback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  text-align: center;
+}
+
+.feedback:empty {
+  display: none;
+}
+
+.feedback p {
+  margin: 0;
+}
+
+.feedback .verdict {
+  font-weight: bold;
+}
+
+.verdict-correct {
+  color: var(--correct);
+}
+
+.verdict-wrong {
+  color: var(--wrong);
+}
+
+.self-check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding-top: 1rem;
+  border-top: 1px solid #333;
+}
+
+.tally {
+  color: var(--text-muted);
+}
+
+/* Progress and solfège panels */
+
+.extra-panel {
+  margin-bottom: 1rem;
+}
+
+.extra-panel summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 1.05rem;
+}
+
+.extra-panel > div {
+  padding-top: 0.75rem;
+}
+
+.progress-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 220px) 1fr 100px;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.progress-cell {
+  justify-self: start;
+  background-color: var(--paper);
+  border-radius: 4px;
+}
+
+.progress-bar-track {
+  height: 8px;
+  background-color: #333;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background-color: var(--accent);
+}
+
+.progress-count {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.chart-scroll {
+  overflow-x: auto;
+}
+
+.solfege-table td,
+.solfege-table th {
+  padding: 0.2rem 0.4rem;
+  text-align: center;
+}
+
+.solfege-table th {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.solfege-table button {
+  min-width: 46px;
+  padding: 0.35rem 0.25rem;
+  background-color: var(--bg-dark);
+  border: 1px solid #444;
+  border-radius: 4px;
+  color: var(--text-light);
+}
+
+.solfege-table button.in-scale {
+  border-color: var(--accent);
+}
+
+.page-note {
+  margin-top: 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.shortcut-hint {
+  margin: 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.shortcut-hint kbd {
+  background-color: var(--bg-lighter);
+  border: 1px solid #444;
+  color: var(--text-light);
+  font-size: 0.8rem;
+}
+
+@media (hover: none) {
+  .shortcut-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .music-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  /* practice first on phones, settings below */
+  .music-column {
+    order: -1;
+  }
+
+  .music-card {
+    padding: 1rem;
+  }
+
+  .options {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+}
