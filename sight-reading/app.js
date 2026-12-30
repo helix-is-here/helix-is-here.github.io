@@ -209,8 +209,8 @@ async function play(events, buttonId = null) {
   if (!Sound.samples) status.textContent = "Loading piano…";
   try {
     if (await playEvents(events, () => { status.textContent = ""; })) stopPlaying();
-  } catch {
-    status.textContent = "The sound couldn't load. Check your connection and try again.";
+  } catch (error) {
+    status.textContent = soundErrorMessage(error);
     stopPlaying();
   }
 }

@@ -6,6 +6,9 @@
 
 const SAMPLE_NAMES = ["A1", "C2", "D#2", "F#2", "A2", "C3", "D#3", "F#3", "A3", "C4", "D#4", "F#4", "A4", "C5", "D#5", "F#5", "A5", "C6", "D#6"];
 
+// found relative to this script, so the site can be served from any folder
+const SAMPLES_URL = new URL("samples/", document.currentScript.src);
+
 const Sound = {
   context: null,
   samples: null,
@@ -18,8 +21,8 @@ const Sound = {
 function loadSamples() {
   if (!Sound.loading) {
     Sound.loading = Promise.all(SAMPLE_NAMES.map(async name => {
-      const response = await fetch(`/music/samples/${name.replace("#", "s")}.mp3`);
-      if (!response.ok) throw new Error(`Could not load ${name}`);
+      const response = await fetch(new URL(`${name.replace("#", "s")}.mp3`, SAMPLES_URL));
+      if (!response.ok) throw new Error(`${response.url} returned ${response.status}`);
       const buffer = await Sound.context.decodeAudioData(await response.arrayBuffer());
       return { midi: midiOf(parsePitch(name)), buffer };
     })).then(samples => {
@@ -30,6 +33,14 @@ function loadSamples() {
     });
   }
   return Sound.loading;
+}
+
+function soundErrorMessage(error) {
+  console.error(error);
+  if (location.protocol === "file:") {
+    return "Browsers block the piano sounds when this page is opened as a file. Start a local server (see the README) and open http://localhost:8000 instead.";
+  }
+  return `The sound couldn't load (${error.message}). Try pressing Play again.`;
 }
 
 function stopSound() {
